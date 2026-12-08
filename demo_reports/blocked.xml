@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="1" skipped="1" tests="4" time="0.021" timestamp="2026-12-07T16:35:00.973641+07:00" hostname="vm"><testcase classname="demo_blocked.TestReq99Demo" name="test_positive_never_runs" time="0.000"><error message="failed on setup with &quot;RuntimeError: setup lỗi -&gt; element &lt;error&gt; -&gt; BLOCKED&quot;">self = &lt;demo_blocked.TestReq99Demo object at 0x7fed95878f50&gt;
+
+    def setup_method(self):
+        if self.__class__.__name__ == "TestReq99Demo":
+&gt;           raise RuntimeError("setup lỗi -&gt; element &lt;error&gt; -&gt; BLOCKED")
+E           RuntimeError: setup lỗi -&gt; element &lt;error&gt; -&gt; BLOCKED
+
+demo_blocked.py:8: RuntimeError</error></testcase><testcase classname="demo_blocked.TestReq98Demo" name="test_positive_assertion_fails" time="0.000"><failure message="assert 1 == 2">self = &lt;demo_blocked.TestReq98Demo object at 0x7fed958796d0&gt;
+
+    def test_positive_assertion_fails(self):
+&gt;       assert 1 == 2                               # &lt;failure&gt; -&gt; FAIL
+        ^^^^^^^^^^^^^
+E       assert 1 == 2
+
+demo_blocked.py:16: AssertionError</failure></testcase><testcase classname="demo_blocked.TestReq98Demo" name="test_edge_skipped" time="0.000"><skipped type="pytest.skip" message="bỏ qua -&gt; &lt;skipped&gt; -&gt; BLOCKED">/home/claude/run1/stlab03_work/demo_blocked.py:18: bỏ qua -&gt; &lt;skipped&gt; -&gt; BLOCKED</skipped></testcase><testcase classname="demo_blocked.TestReq98Demo" name="test_negative_passes" time="0.000" /></testsuite></testsuites>

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+stlab03_work/
+STLab03_reports.zip
+.venv/

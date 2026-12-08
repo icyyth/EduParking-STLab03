@@ -1,0 +1,59 @@
+................F.F.F....................................F...F.......... [ 75%]
+....F......F.......F.FF.                                                 [100%]
+=================================== FAILURES ===================================
+E   assert 2 == 1
+     +  where 2 = parked_hours(datetime.datetime(2026, 3, 1, 8, 0), datetime.datetime(2026, 3, 1, 9, 0))
+     +    where datetime.datetime(2026, 3, 1, 9, 0) = stay(60)
+/home/claude/run1/stlab03_work/test_functions.py:53: assert 2 == 1
+E   assert 3 == 2
+     +  where 3 = parked_hours(datetime.datetime(2026, 3, 1, 8, 0), datetime.datetime(2026, 3, 1, 10, 0))
+     +    where datetime.datetime(2026, 3, 1, 10, 0) = stay(120)
+/home/claude/run1/stlab03_work/test_functions.py:53: assert 3 == 2
+E   assert 2 == 1
+     +  where 2 = parked_hours(datetime.datetime(2026, 2, 28, 23, 30), datetime.datetime(2026, 3, 1, 0, 30))
+/home/claude/run1/stlab03_work/test_functions.py:57: assert 2 == 1
+E   AssertionError: assert True is False
+     +  where True = can_enter('59A-12345')
+     +    where can_enter = <parking_app.ParkingLot object at 0x7f9822736c40>.can_enter
+     +      where <parking_app.ParkingLot object at 0x7f9822736c40> = <test_parking.TestReq06EligibleToEnter object at 0x7f9822740710>.lot
+/home/claude/run1/stlab03_work/test_parking.py:44: AssertionError: assert True is False
+E   Failed: DID NOT RAISE ValueError
+/home/claude/run1/stlab03_work/test_parking.py:59: Failed: DID NOT RAISE ValueError
+E   assert 2 == 1
+     +  where 2 = <parking_app.ParkingLot object at 0x7f98227afd50>.occupied
+     +    where <parking_app.ParkingLot object at 0x7f98227afd50> = <test_parking.TestReq09AlreadyInside object at 0x7f98228aac10>.lot
+/home/claude/run1/stlab03_work/test_parking.py:150: assert 2 == 1
+E   AssertionError: assert 30000 == 20000
+     +  where 30000 = check_out('59A-12345', datetime.datetime(2026, 3, 1, 10, 0))
+     +    where check_out = <parking_app.ParkingLot object at 0x7f982272acd0>.check_out
+     +      where <parking_app.ParkingLot object at 0x7f982272acd0> = <test_parking.TestReq10CheckOut object at 0x7f98226ee7b0>.lot
+     +    and   datetime.datetime(2026, 3, 1, 10, 0) = after(120)
+/home/claude/run1/stlab03_work/test_parking.py:188: AssertionError: assert 30000 == 20000
+E   assert 30000 == 80000
+     +  where 30000 = <parking_app.ParkingLot object at 0x7f982272b250>.revenue
+     +    where <parking_app.ParkingLot object at 0x7f982272b250> = <test_parking.TestReq12LostTicket object at 0x7f98228ab390>.lot
+/home/claude/run1/stlab03_work/test_parking.py:233: assert 30000 == 80000
+E   assert 200000 == 250000
+     +  where 200000 = <parking_app.ParkingLot object at 0x7f98227ef9d0>.revenue
+     +    where <parking_app.ParkingLot object at 0x7f98227ef9d0> = <test_parking.TestReq12LostTicket object at 0x7f9822735f30>.lot
+/home/claude/run1/stlab03_work/test_parking.py:243: assert 200000 == 250000
+E   assert 5000 == 55000
+     +  where 5000 = <parking_app.ParkingLot object at 0x7f98227ad2d0>.revenue
+/home/claude/run1/stlab03_work/test_parking.py:249: assert 5000 == 55000
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Coverage JSON written to file reports/v1/coverage.json
+- Generated html report: file:///home/claude/run1/stlab03_work/reports/v1/pytest_report.html -
+=========================== short test summary info ============================
+FAILED test_functions.py::TestReq02ParkedHours::test_edge_hour_boundaries[60-1]
+FAILED test_functions.py::TestReq02ParkedHours::test_edge_hour_boundaries[120-2]
+FAILED test_functions.py::TestReq02ParkedHours::test_edge_exactly_60_minutes_across_midnight
+FAILED test_parking.py::TestReq06EligibleToEnter::test_edge_debt_around_100000[100000-False]
+FAILED test_parking.py::TestReq06EligibleToEnter::test_edge_check_in_with_debt_100000_raises_not_allowed
+FAILED test_parking.py::TestReq09AlreadyInside::test_negative_second_check_in_keeps_occupied
+FAILED test_parking.py::TestReq10CheckOut::test_edge_fee_around_end_of_first_package[120-20000]
+FAILED test_parking.py::TestReq12LostTicket::test_positive_revenue_includes_surcharge
+FAILED test_parking.py::TestReq12LostTicket::test_edge_surcharge_is_added_after_the_cap
+FAILED test_parking.py::TestReq12LostTicket::test_edge_surcharge_on_shortest_stay
+10 failed, 86 passed in 0.25s

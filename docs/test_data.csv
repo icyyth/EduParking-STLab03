@@ -1,0 +1,57 @@
+﻿REQ,loại,input,expected,suy ra từ requirement,assertion,n
+REQ-01,positive,"plate=""59A-12345""",True,đúng dạng NNL-NNNNN (ví dụ của requirement),boolean,1
+REQ-01,negative,""""", ""59A12345"", ""5A-12345"", ""59a-12345"", ""59A-1234"", ""59A-123456"", ""59AB-12345"", ""59A-1234X""",False (từng giá trị),rỗng; thiếu '-'; 1 số đầu; chữ thường; 4 số cuối; 6 số cuối; 2 chữ cái; chữ lẫn số,boolean (not),8
+REQ-01,edge,"""00A-00000"", ""99Z-99999""",True,chuỗi nhỏ nhất / lớn nhất vẫn đúng dạng,boolean,2
+REQ-02,positive,ở 90 phút; 150 phút,2; 3 giờ,"1,5 giờ làm tròn lên 2; 2,5 giờ làm tròn lên 3",equality,2
+REQ-02,edge,"ở 0, 1, 59, 60, 61, 120, 121 phút","1, 1, 1, 1, 2, 2, 3 giờ",tối thiểu 1 giờ; đúng 60 phút = 1 giờ; 61 phút = 2; đúng 120 phút = 2; 121 = 3,equality,7
+REQ-02,edge,"vào 23:30 28/02, ra 00:30 01/03 (60 phút, qua nửa đêm)",1 giờ,"đúng 60 phút tính 1 giờ, qua ngày không đổi luật",equality,1
+REQ-02,negative,giờ ra trước giờ vào 1 phút; 60 phút,ValueError INVALID_TIME,giờ ra trước giờ vào,raises + match,2
+REQ-03,positive,MOTORBIKE: 6 giờ; 10 giờ,9.000; 17.000,5.000 + (6−4)×2.000; 5.000 + (10−4)×2.000,equality,2
+REQ-03,edge,"MOTORBIKE: 1, 4, 5, 16, 17, 18 giờ","5.000, 5.000, 7.000, 29.000, 30.000, 30.000",1 và 4 nằm trong gói đầu; 5 = 5.000 + 2.000; 16 = 5.000 + 12×2.000; 17 = 31.000 bị cắt về trần; 18 vượt trần,equality,6
+REQ-03,negative,MOTORBIKE: 0 giờ; −1 giờ,ValueError INVALID_HOURS,số giờ < 1,raises + match,2
+REQ-04,positive,CAR: 5 giờ; 10 giờ,50.000; 100.000,20.000 + 3×10.000; 20.000 + 8×10.000,equality,2
+REQ-04,edge,"CAR: 1, 2, 3, 19, 20, 21 giờ","20.000, 20.000, 30.000, 190.000, 200.000, 200.000",2 là giờ cuối gói đầu; 3 = 20.000 + 10.000; 19 = 20.000 + 17×10.000; 20 chạm đúng trần; 21 = 210.000 bị cắt về trần,equality,6
+REQ-04,negative,"vehicle ""TRUCK"", ""car"", """" (hours = 1)",ValueError INVALID_VEHICLE,loại xe khác MOTORBIKE/CAR (phân biệt hoa/thường),raises + match,3
+REQ-04,negative,CAR: 0 giờ,ValueError INVALID_HOURS,số giờ < 1,raises + match,1
+REQ-04,negative,"check_in(PLATE, ""TRUCK"", ...)",ValueError INVALID_VEHICLE,báo INVALID_VEHICLE cả khi check-in,raises + match,1
+REQ-04,negative,"check_in(PLATE, ""TRUCK"", ...) rồi đọc state",occupied = 0; inside = {},thao tác bị từ chối thì dữ liệu không đổi,equality,1
+REQ-05,positive,"(occupied, capacity) = (1,3); (2,3); (3,8)","33,3333; 66,6667; 37,5",1/3×100; 2/3×100; 3/8×100,pytest.approx,3
+REQ-05,negative,capacity = 0; −1,ValueError INVALID_CAPACITY,sức chứa ≤ 0,raises + match,2
+REQ-05,edge,"(0,10); (10,10); (1,1)",0; 100; 100,bãi trống; bãi đầy; sức chứa nhỏ nhất hợp lệ,pytest.approx,3
+REQ-06,positive,"can_enter(""59A-12345""), không nợ, không blacklist",True,đủ ba điều kiện,boolean,1
+REQ-06,negative,"can_enter(""59a-12345"")",False,biển số không hợp lệ,boolean (not),1
+REQ-06,negative,biển số trong blacklist,False,trong danh sách đen,boolean (not),1
+REQ-06,edge,nợ 99.999; 100.000; 100.001,True; False; False,nợ phải DƯỚI 100.000,boolean (is),3
+REQ-06,negative,"check_in(""59A-1111"", ""CAR"")",ValueError NOT_ALLOWED; occupied = 0,biển số sai dạng (4 số cuối),raises + equality,1
+REQ-06,negative,check_in biển số trong blacklist,ValueError NOT_ALLOWED; inside = {},trong danh sách đen,raises + equality,1
+REQ-06,edge,check_in với nợ = 100.000,ValueError NOT_ALLOWED; occupied = 0,nợ đúng bằng 100.000 là không đủ điều kiện,raises + equality,1
+REQ-06,edge,"check_in(""bad-plate"", ""TRUCK"")",ValueError NOT_ALLOWED,thứ tự kiểm tra: đủ điều kiện vào trước loại xe,raises + match,1
+REQ-07,positive,check_in(CAR) vào bãi trống,occupied: 0 → 1,số xe trong bãi tăng 1,equality,1
+REQ-07,positive,check_in MOTORBIKE; CAR,"inside[PLATE] = (vehicle, time_in)",ghi nhận xe,equality,2
+REQ-07,positive,hai biển số khác nhau cùng vào,occupied = 2; inside có cả hai biển số,mỗi xe tăng 1,equality,1
+REQ-07,edge,"bãi 1 chỗ, xe đầu tiên vào",occupied = 1,chỗ cuối cùng vẫn dùng được,equality,1
+REQ-08,negative,"bãi 1 chỗ đã đầy, biển số khác check_in",ValueError LOT_FULL,bãi đầy,raises + match,1
+REQ-08,negative,"như trên, đọc state",occupied = 1; inside chỉ có xe cũ,dữ liệu không đổi,equality,1
+REQ-08,edge,"bãi 2 chỗ: xe 1, 2 vào; xe 3 vào",occupied = 2; xe 3: LOT_FULL,chỉ đầy sau khi chỗ cuối bị dùng,equality + raises,1
+REQ-08,edge,ParkingLot(0) check_in,ValueError LOT_FULL,occupied (0) ≥ capacity (0),raises + match,1
+REQ-08,edge,"bãi đầy, xe trong bãi check_in lại",ValueError LOT_FULL,thứ tự kiểm tra: còn chỗ trước ALREADY_INSIDE,raises + match,1
+REQ-09,negative,xe đang trong bãi check_in lại,ValueError ALREADY_INSIDE,xe đang ở trong bãi,raises + match,1
+REQ-09,negative,"như trên, đọc occupied",occupied vẫn = 1,số xe không đổi,equality,1
+REQ-09,negative,vào lại bằng MOTORBIKE lúc 08:30,"inside[PLATE] vẫn = (""CAR"", 08:00)",bản ghi cũ không bị ghi đè,equality,1
+REQ-09,edge,check_out rồi check_in lại cùng biển số,vào được; occupied = 1,chỉ bị chặn khi ĐANG ở trong bãi,equality,1
+REQ-10,positive,"CAR vào 08:00, ra 10:30 (150 phút)",fee = 30.000,3 giờ: 20.000 + 1×10.000,equality,1
+REQ-10,positive,"như trên, đọc state",occupied = 0; biển số không còn trong inside,"số xe giảm 1, xóa xe khỏi bãi",equality + boolean,1
+REQ-10,positive,"như trên, đọc revenue",revenue = fee = 30.000,doanh thu tăng đúng bằng phí,equality,1
+REQ-10,positive,CAR 150 phút + MOTORBIKE 150 phút ra lần lượt,revenue = 30.000 + 5.000 = 35.000,doanh thu CỘNG DỒN,equality,1
+REQ-10,edge,CAR ra ở 120 phút; 121 phút,20.000; 30.000,đúng 120 phút = 2 giờ (trong gói đầu); 121 phút = 3 giờ,equality,2
+REQ-10,negative,giờ ra trước giờ vào 30 phút,INVALID_TIME; occupied = 1; xe còn trong bãi; revenue = 0,"lỗi thì xe, số xe, doanh thu không đổi",raises + equality,1
+REQ-11,negative,check_out biển số chưa từng vào,ValueError NOT_INSIDE,xe không có trong bãi,raises + match,1
+REQ-11,negative,check_out lần thứ hai,ValueError NOT_INSIDE,xe đã ra khỏi bãi,raises + match,1
+REQ-11,negative,"như dòng 1, đọc state",occupied = 0; revenue = 0,dữ liệu không đổi,equality,1
+REQ-11,negative,check_out biển số khác khi một xe đang trong bãi,NOT_INSIDE; occupied = 1; xe cũ còn nguyên,không ảnh hưởng xe đang gửi,raises + equality,1
+REQ-12,positive,"CAR 150 phút, lost_ticket=True",fee = 80.000,30.000 + 50.000,equality,1
+REQ-12,positive,"như trên, đọc revenue",revenue = 80.000,phụ thu cộng vào cả doanh thu,equality,1
+REQ-12,positive,"CAR 150 phút, lost_ticket=False",fee = 30.000; revenue = 30.000,không mất vé thì không phụ thu,equality,1
+REQ-12,edge,"CAR 21 giờ (1.230 phút), lost_ticket=True",fee = 250.000; revenue = 250.000,phí chạm trần 200.000 rồi cộng phụ thu 50.000 (giả định G4),equality,1
+REQ-12,edge,"MOTORBIKE 10 phút, lost_ticket=True",fee = 55.000; revenue = 55.000,5.000 + 50.000,equality,1
+REQ-12,negative,"lost_ticket=True, biển số không trong bãi",ValueError NOT_INSIDE; revenue = 0,không có xe thì không thu phụ thu,raises + equality,1
