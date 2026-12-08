@@ -1,8 +1,8 @@
 # STLab03 – Unit Testing & Assertions (Assignment): EduParking
 
-- Sinh viên: `[MSSV] – [Họ và tên]` · Lớp: `[Lớp]`
+- Sinh viên: `23110164 – Lương Thị Thu Huyền`
 - Môn: Software Testing · Python 3 · pytest · Google Colab
-- Notebook đã chạy (còn output): `MSSV_HoTenSinhVien_STLab03.ipynb`
+- Notebook đã chạy (còn output): `23110164_LuongThiThuHuyen_STLab03.ipynb`
 
 Bài làm kiểm thử ứng dụng **EduParking** (bãi giữ xe: `is_valid_plate`, `parked_hours`, `parking_fee`, `occupancy_rate`, `ParkingLot`) theo quy trình **Requirement → Test data → Unit test → Test Report v1 → Defect → Fix & Regression (v2) → Coverage & Mutant**.
 
@@ -39,8 +39,8 @@ test_first.py             # Unit test đầu tiên (AAA)
 demo_*.py                 # Các demo: isolation, setup/teardown, coverage, mutant, code review A-D, BLOCKED
 reports/v1, reports/v2    # Excel, HTML (dashboard + pytest-html), CSV, XML, PNG, coverage.json, log
 demo_reports/             # Bằng chứng cho Problem Solving 3.7 và demo BLOCKED
-docs/                     # Bảng test data (CSV) và defect report
-MSSV_HoTenSinhVien_STLab03.ipynb
+docs/                     # Bảng test data (CSV), defect report, ảnh minh chứng
+23110164_LuongThiThuHuyen_STLab03.ipynb
 ```
 
 ## Chạy lại từ môi trường sạch
